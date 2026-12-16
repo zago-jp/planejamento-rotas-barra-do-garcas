@@ -58,3 +58,11 @@ Execute `python -m unittest discover -s tests -v`. O grafo do teste dá custo 8 
 | [Relatório acadêmico](Relatório_Trabalho_IA_2026.pdf) | Metodologia e resultados do trabalho original |
 
 Dados cartográficos de [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Busca por trechos e medições
+
+O menu proposto no [PR #1](https://github.com/zago-jp/planejamento-rotas-barra-do-garcas/pull/1) e as validações do #3 se encontram na parte 2. Cada par consecutivo usa o mesmo problema da parte 1 em **route_problem.py**. A ordem é a informada pelo usuário. Se faltar um trecho, a execução termina antes de exportar. Um arquivo de uma execução anterior pode permanecer no disco.
+
+UCS ordena por custo acumulado. A* soma a distância geográfica até a meta, limite inferior quando as arestas medem trajetos físicos em metros. Com fila binária e heurística consistente, o custo usual por trecho é O((V + E) log V) e a memória do grafo e da fronteira é O(V + E). A* pode visitar menos estados.
+
+Execute `python benchmark.py` na raiz para comparar cinco buscas por algoritmo e destino a partir da biblioteca. O programa verifica os custos e informa a mediana em ms sem ler o mapa ou desenhar dentro do intervalo. Dados © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.

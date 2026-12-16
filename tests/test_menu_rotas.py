@@ -31,3 +31,22 @@ class TestMenuERotas(unittest.TestCase):
         pontos = [(nome, nome) for nome in ("a", "b", "c")]
         with self.assertRaisesRegex(ValueError, "b → c"):
             rota["calcular_rota"](grafo, pontos, UniformCostSearch())
+
+    def test_ordem_e_interrupcao(self):
+        from a_start import AStar
+        from map_util import GeoLocation
+
+        grafo = SimpleNamespace(distances={"a": {"b": 1, "c": 1}, "b": {"c": 2}},
+                                geo_locations={k: GeoLocation(0, 0) for k in "abcd"})
+        for solver in (UniformCostSearch(), AStar()):
+            pontos = [(k, k) for k in "aabc"]
+            self.assertEqual(rota["calcular_rota"](grafo, pontos, solver), list("abc"))
+            with self.assertRaisesRegex(ValueError, "c → d"):
+                rota["calcular_rota"](grafo, pontos + [("d", "d")], solver)
+
+    def test_eof_sem_exportar(self):
+        with patch.dict(rota["main"].__globals__, create_bg_map=lambda: None,
+                        print_path=lambda *_: self.fail("exportação parcial")), patch(
+                            "builtins.input", side_effect=EOFError):
+            with self.assertRaisesRegex(SystemExit, "Entrada encerrada"):
+                rota["main"]()

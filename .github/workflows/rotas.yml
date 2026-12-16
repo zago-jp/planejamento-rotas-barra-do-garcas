@@ -27,3 +27,4 @@ jobs:
           python -m pip install ipython nbformat
           python trab-parte1.py > /dev/null
           python -c "import json; assert len(json.load(open('path.json'))['path']) > 1"
+      - run: python benchmark.py
