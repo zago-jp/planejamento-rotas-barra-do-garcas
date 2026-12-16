@@ -30,7 +30,7 @@ No PowerShell, ative o ambiente com `.\.venv\Scripts\Activate.ps1` no lugar de `
 
 **Rota com paradas.** No menu, use **1** para escolher a origem e **2** para inserir cada parada. A última parada é o destino. Use **4 → 2** para selecionar A* e **0** para calcular a rota e abrir o mapa.
 
-**Rota fixa.** O comando padrão calcula a rota da Biblioteca da UFMT até Madre Marta com UCS, salva `path.json` e abre o mapa. Use `--algoritmo astar` para selecionar A*. A opção `--sem-mapa` exibe o resumo sem criar ou sobrescrever `path.json`.
+**Rota fixa.** O comando padrão calcula a rota da Biblioteca da UFMT até Madre Marta com UCS, salva `path.json` e abre o mapa. Use `--algoritmo astar` para selecionar A*. A opção `--sem-mapa` exibe apenas o resumo, sem criar ou alterar `path.json`.
 
 No PowerShell, a partir da raiz, os comandos abaixo comparam a mesma rota sem abrir uma janela:
 
@@ -45,7 +45,7 @@ Na [execução de referência](https://github.com/zago-jp/planejamento-rotas-bar
 
 ## Teste dos algoritmos
 
-Execute `python -m unittest discover -s tests -v`. O grafo do teste dá custo 8 à aresta direta de A até C e custo 3 ao caminho A → B → C. A suíte verifica os estados, as ações e o custo para os dois algoritmos, usando apenas a biblioteca padrão.
+Execute `python -m unittest discover -s tests -v`. O grafo do teste dá custo 8 à aresta direta de A até C e custo 3 ao caminho A → B → C. A suíte verifica os estados, as ações e o custo para os dois algoritmos, incluindo regressões do menu e rotas com paradas. Instale as dependências de `requirements.txt` antes de executar a suíte.
 
 ## Estrutura
 
