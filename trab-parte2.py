@@ -1,38 +1,16 @@
-from map_util import create_bg_map, location_from_tag, location_from_tag_id, print_path, CityMap, compute_distance
-from search_base import SearchProblem, State
-from typing import Iterator
+from map_util import create_bg_map, location_from_tag, location_from_tag_id, print_path
+from route_problem import ShortestPathProblem
 from view import Menu
 from ucs import UniformCostSearch
-from visualization import plot_map
 from a_start import AStar
 
 
-#---------------- Problema de menor caminho com pontos de parada ---------------#
-class WaypointsShortestPathProblem(SearchProblem):
-    # Construtor
-    def __init__(self, start_state: str, goal_state: str, city_map: CityMap):
-        # Inicializa o problema com estado inicial e estado objetivo
-        super().__init__(initial_state=State(start_state), goal_state = State(goal_state))
-        self.city_map = city_map        # Mapa com distâncias e coordenadas geográficas
+class WaypointsShortestPathProblem(ShortestPathProblem):
+    """Mantém a assinatura da segunda atividade para cada trecho."""
 
-    # Gera os sucessores do estado atual
-    def successors(self, state: State) -> Iterator[tuple[State, str, float]]:
-        # Percorre todos os vizinhos conectados ao local atual
-        for neighbor, distance in self.city_map.distances[state.location].items():
-            
-            # Retorna o próximo estado, a ação e o custo do deslocamento
-            yield State(location=neighbor), neighbor, distance
-            
-    # h(n) = distância em linha reta entre o estado atual e o objetivo
-    def h(self, state: State) -> float:
-        # Coordenadas do estado atual
-        geo_actual = self.city_map.geo_locations[state.location]
-        
-        # Coordenadas do estado objetivo
-        geo_goal   = self.city_map.geo_locations[self.goal_state.location]
-        
-        # Estimativa heurística baseada na distância geográfica
-        return compute_distance(geo_actual, geo_goal)
+    def __init__(self, start_state, goal_state, city_map):
+        super().__init__(start_state, goal_state, city_map)
+
 
 def ler_opcao():
     try:
@@ -124,6 +102,7 @@ def main():
         raise SystemExit(str(erro)) from None
 
     print_path(caminho, [], city_map)
+    from visualization import plot_map
     plot_map(city_map, caminho, waypoint_tags=[], map_name="Shortest Path Visualization")
 
 

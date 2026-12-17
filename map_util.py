@@ -3,8 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from math import asin, cos, radians, sin, sqrt
 
-import osmium
-from osmium import osm
+
 
 # Constants
 RADIUS_EARTH = 6371000  # Raio da terra em metros (~ equivalent to 3956 miles).
@@ -138,6 +137,9 @@ def read_map(osm_path: str) -> CityMap:
     # reading `.pbf` files.
     #   > You can read more about this class/functionality here:
     #     https://docs.osmcode.org/pyosmium/latest/intro.html
+    import osmium
+    from osmium import osm
+
     class MapCreationHandler(osmium.SimpleHandler):
         def __init__(self) -> None:
             super().__init__()
